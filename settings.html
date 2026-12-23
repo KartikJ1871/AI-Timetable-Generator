@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<div class="panel narrow"><h4>Scheduling Settings</h4><p class="muted">These settings control the number of days and lecture slots used by the generator.</p>
+<form method="post"><label class="form-label">Working days per week</label><input class="form-control" type="number" name="working_days" min="1" max="6" value="{{s.working_days}}" required>
+<label class="form-label mt-3">Lecture slots per day</label><input class="form-control" type="number" name="slots_per_day" min="1" max="8" value="{{s.slots_per_day}}" required>
+<label class="form-label mt-3">Lunch break after slot number</label><input class="form-control" type="number" name="lunch_after" min="1" max="{{s.slots_per_day}}" value="{{s.lunch_after}}" required>
+<button class="btn btn-primary mt-4">Save Settings</button></form></div>{% endblock %}

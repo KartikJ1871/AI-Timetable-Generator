@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="panel narrow"><div class="hero-icon">⚙</div><h3>Automatic Timetable Generation</h3><p class="muted">The scheduler allocates every weekly lecture while checking faculty, section and classroom clashes.</p>
+<div class="row g-2 my-4"><div class="col-4"><div class="mini-stat"><b>{{stats.sections}}</b><span>Sections</span></div></div><div class="col-4"><div class="mini-stat"><b>{{stats.subjects}}</b><span>Subject entries</span></div></div><div class="col-4"><div class="mini-stat"><b>{{stats.rooms}}</b><span>Rooms</span></div></div></div>
+<ul class="feature-list"><li>One lecture per section in a time slot</li><li>A faculty member cannot teach two sections simultaneously</li><li>A room cannot be assigned to two classes simultaneously</li><li>Lab subjects are assigned only to lab rooms</li><li>Faculty daily workload limit is respected</li></ul>
+<form method="post" onsubmit="return confirm('Generate a new timetable? Existing timetable will be replaced.')"><button class="btn btn-primary btn-lg w-100">Generate Timetable Now</button></form>
+<p class="small muted mt-3">Tip: Add all faculty, subjects, sections and rooms before generating. Each subject must have an assigned faculty and a weekly lecture count.</p></div>
+{% endblock %}

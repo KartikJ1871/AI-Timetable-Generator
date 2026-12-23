@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<div class="row g-3"><div class="col-lg-4"><div class="panel"><h5>Add / Edit {{title}}</h5>
+<form method="post" id="recordForm"><input type="hidden" name="id" id="recordId">
+{% for f in fields %}<label class="form-label mt-2">{{f.replace('_',' ').title()}}</label>
+{% if f=='faculty_id' %}<select class="form-select" name="{{f}}"><option value="">Select faculty</option>{% for x in faculty %}<option value="{{x.id}}">{{x.name}}</option>{% endfor %}</select>
+{% elif f=='section_id' %}<select class="form-select" name="{{f}}"><option value="">Select section</option>{% for x in sections %}<option value="{{x.id}}">{{x.name}}</option>{% endfor %}</select>
+{% elif f=='is_lab' %}<select class="form-select" name="{{f}}"><option value="0">No</option><option value="1">Yes</option></select>
+{% elif f=='room_type' %}<select class="form-select" name="{{f}}"><option>Classroom</option><option>Lab</option></select>
+{% elif f in ['max_per_day','lectures_per_week','capacity'] %}<input class="form-control" type="number" min="1" name="{{f}}" value="{{4 if f=='max_per_day' else 3 if f=='lectures_per_week' else 60}}">
+{% else %}<input class="form-control" name="{{f}}" {% if f in ['name'] %}required{% endif %}>{% endif %}{% endfor %}
+<div class="d-flex gap-2 mt-3"><button class="btn btn-primary">Save Record</button><button type="reset" class="btn btn-light" onclick="document.getElementById('recordId').value=''">Clear</button></div></form></div></div>
+<div class="col-lg-8"><div class="panel"><div class="panel-head"><h5>{{title}} List</h5><span class="muted">{{data|length}} records</span></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>ID</th>{% for f in fields %}<th>{{f.replace('_',' ').title()}}</th>{% endfor %}<th>Actions</th></tr></thead><tbody>
+{% for r in data %}<tr><td>{{r.id}}</td>{% for f in fields %}<td>{{r[f] if r[f] is not none else '-'}}</td>{% endfor %}<td class="text-nowrap"><button class="btn btn-sm btn-outline-primary" onclick='editRecord({{r|tojson}})'>Edit</button>
+<form class="d-inline" method="post" action="{{url_for('delete',entity=entity,rid=r.id)}}" onsubmit="return confirm('Delete this record?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="20" class="muted">No records yet.</td></tr>{% endfor %}
+</tbody></table></div></div></div></div>
+<script>function editRecord(r){document.getElementById('recordId').value=r.id;{% for f in fields %}document.querySelector('[name="{{f}}"]').value=r['{{f}}']??'';{% endfor %}window.scrollTo({top:0,behavior:'smooth'});}</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<div class="welcome"><h3>Academic Scheduling Dashboard</h3><p>Manage faculty, subjects, classrooms and generate conflict-free timetables.</p></div>
+<div class="row g-3 mb-4">
+{% for label,key,color,ico in [('Faculty Members','faculty','blue','♟'),('Subjects','subjects','green','▤'),('Sections','sections','purple','▣'),('Classrooms / Labs','rooms','orange','▥')] %}
+<div class="col-6 col-xl-3"><div class="stat-card {{color}}"><div class="stat-icon">{{ico}}</div><div><h2>{{stats[key]}}</h2><span>{{label}}</span></div></div></div>{% endfor %}
+</div>
+<div class="row g-3"><div class="col-lg-8"><div class="panel"><div class="panel-head"><h5>Quick Actions</h5></div><div class="quick-grid">
+<a href="{{url_for('manage',entity='faculty')}}">＋ Add Faculty</a><a href="{{url_for('manage',entity='subjects')}}">＋ Add Subject</a>
+<a href="{{url_for('manage',entity='sections')}}">＋ Add Section</a><a href="{{url_for('manage',entity='rooms')}}">＋ Add Classroom</a>
+<a class="generate-btn" href="{{url_for('generate')}}">⚙ Generate Timetable</a><a href="{{url_for('timetable')}}">▦ View Timetable</a>
+<a href="{{url_for('reports')}}">⇩ Export Reports</a></div></div>
+<div class="panel mt-3"><div class="panel-head"><h5>Recent Timetable Allocations</h5><a href="{{url_for('timetable')}}">View all →</a></div>
+{% if preview %}<div class="table-responsive"><table class="table table-sm"><thead><tr><th>Day</th><th>Slot</th><th>Section</th><th>Subject</th><th>Faculty</th><th>Room</th></tr></thead><tbody>
+{% for x in preview %}<tr><td>{{x.day}}</td><td>{{x.slot+1}}</td><td>{{x.section}}</td><td>{{x.subject}}</td><td>{{x.faculty or '-'}}</td><td>{{x.room or '-'}}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted p-3">No timetable generated yet. Use Generate Timetable to create one.</p>{% endif %}</div></div>
+<div class="col-lg-4"><div class="panel h-100"><div class="panel-head"><h5>Classroom Utilization</h5></div>
+{% for r in utilization %}<div class="util-row"><div><b>{{r.name}}</b><span>{{r.used}} allocated slots</span></div><div class="progress"><div class="progress-bar" style="width:{{[r.used*5,100]|min}}%"></div></div></div>{% endfor %}
+<hr><div class="d-flex justify-content-between"><span>Scheduled sessions</span><b>{{stats.allocated}}</b></div><div class="d-flex justify-content-between"><span>Weekly subject requirements</span><b>{{stats.pending}}</b></div>
+<form method="post" action="{{url_for('reset_demo')}}" onsubmit="return confirm('Clear generated timetable? Master data will remain.')"><button class="btn btn-outline-danger btn-sm mt-4">Clear generated timetable</button></form></div></div></div>
+{% endblock %}

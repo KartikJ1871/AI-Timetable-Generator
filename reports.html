@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="panel narrow"><h4>Reports & Export</h4><p class="muted">Download the generated timetable for printing, sharing or further editing.</p>
+<div class="export-list"><a href="{{url_for('export',kind='pdf')}}">📄 <b>Download PDF</b><span>Print-friendly timetable report</span></a>
+<a href="{{url_for('export',kind='excel')}}">📊 <b>Download Excel</b><span>Editable spreadsheet (.xlsx)</span></a>
+<a href="{{url_for('export',kind='csv')}}">▤ <b>Download CSV</b><span>Universal spreadsheet data</span></a></div></div>{% endblock %}

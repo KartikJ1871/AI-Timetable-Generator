@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="panel"><div class="panel-head"><h5>Section Timetable</h5><form><select class="form-select form-select-sm" name="section" onchange="this.form.submit()">{% for s in sections %}<option value="{{s.id}}" {{'selected' if s.id==section_id else ''}}>{{s.name}} · Sem {{s.semester}}</option>{% endfor %}</select></form></div>
+{% if sections %}<div class="table-responsive"><table class="table timetable-table"><thead><tr><th>Lecture Slot</th>{% for d in active_days %}<th>{{d}}</th>{% endfor %}</tr></thead><tbody>
+{% for sl in slots %}<tr><th>{{sl+1}}</th>{% if sl==lunch_after-1 %}<td colspan="{{active_days|length}}" class="lunch-cell">LUNCH BREAK</td>{% else %}{% for d in active_days %}{% set found=namespace(item=None) %}{% for e in entries %}{% if e.day==d and e.slot==sl %}{% set found.item=e %}{% endif %}{% endfor %}
+<td>{% if found.item %}<b>{{found.item.code}}</b><br><small>{{found.item.faculty or 'Unassigned'}}</small><br><small>{{found.item.room or '-'}}</small>{% else %}<span class="empty">—</span>{% endif %}</td>{% endfor %}{% endif %}</tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted">Create a section first.</p>{% endif %}</div>
+{% endblock %}
